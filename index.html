@@ -93,7 +93,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ink-canvas.is-washing{opacity:.08;filter:blur(10px)}
 .needle{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .25s;z-index:4}
 .needle.is-on{opacity:1}
-.needle img{position:absolute;left:-10px;bottom:-8px;width:clamp(70px,.5em,128px);max-width:none;filter:drop-shadow(6px 8px 0 rgba(35,31,38,.35))}
+.needle img{position:absolute;left:-10px;bottom:-8px;width:clamp(52px,.5em,128px);max-width:none;filter:drop-shadow(6px 8px 0 rgba(35,31,38,.35))}
 .needle i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--bone)}
 .needle i::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid var(--ink);animation:ping .5s linear infinite}
 @keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
@@ -158,16 +158,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .legend{position:relative;padding:22px 22px 26px;color:var(--ink);overflow:hidden;display:flex;flex-direction:column}
 .legend .num{position:absolute;left:-.04em;bottom:-.14em;font:900 clamp(200px,24vw,360px)/.8 var(--display);text-transform:uppercase;letter-spacing:-.02em;pointer-events:none;opacity:.38;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .legend:hover .num{transform:translateY(-18px) rotate(-4deg)}
-.legend .photo{position:relative;width:104px;aspect-ratio:4/5;flex:none;z-index:2;margin:14px 0 2px;border:3px solid var(--ink);background:var(--paper);box-shadow:6px 6px 0 rgba(35,31,38,.28);transform:rotate(-3deg);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;overflow:hidden}
+.legend .photo{position:relative;width:min(200px,48%);aspect-ratio:4/5;flex:none;z-index:2;margin:6px 0 2px;border:4px solid var(--ink);background:var(--paper);box-shadow:8px 8px 0 rgba(35,31,38,.3);transform:rotate(-2.4deg);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;overflow:hidden}
 .legend .photo img{width:100%;height:100%;object-fit:cover}
 .legend:hover .photo{transform:rotate(2deg) translateY(-6px);box-shadow:9px 11px 0 rgba(35,31,38,.28)}
-.legend .photo figcaption{position:absolute;left:-3px;bottom:-3px;right:-3px;background:var(--ink);color:var(--bone);font:800 9.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:5px 4px}
-.legend h3{font:900 46px/.86 var(--display);text-transform:uppercase;margin:10px 0 6px}
-.legend .topic{font:italic 800 17px/1.14 var(--display);text-transform:uppercase;color:var(--fire);margin:0 0 10px;max-width:26ch}
+.legend .photo figcaption{position:absolute;left:-4px;bottom:-4px;right:-4px;background:var(--ink);color:var(--bone);font:800 10px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:6px 4px}
+.legend h3{font:900 44px/.86 var(--display);text-transform:uppercase;margin:10px 0 10px;background:var(--ink);color:var(--bone);padding:4px 12px 6px;width:fit-content;max-width:100%;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.legend--e h3,.legend--f h3{background:var(--bone);color:var(--ink)}
+.legend .topic{font:italic 800 17px/1.2 var(--display);text-transform:uppercase;color:var(--bone);background:var(--fire);padding:5px 12px;margin:0 0 12px;width:fit-content;max-width:100%;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.legend--c .topic{background:var(--ink);color:var(--charge)}
 .legend p{margin:0 0 14px;font-weight:500;max-width:36ch;position:relative}
 .legend ul{list-style:none;margin:0 0 14px;padding:0;position:relative}
-.legend li{font:600 13px/1.5 var(--body);padding:3px 4px 3px 20px;position:relative;z-index:2;width:fit-content;max-width:100%;background:color-mix(in srgb, var(--card-bg, var(--bone)) 68%, transparent);box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.legend li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;background:var(--fire);transform:rotate(45deg)}
+.legend li{font:600 13px/1.5 var(--body);padding:3px 9px 3px 26px;position:relative;z-index:2;width:fit-content;max-width:100%;background:var(--paper);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.legend li::before{content:"";position:absolute;left:9px;top:11px;width:9px;height:9px;background:var(--fire);transform:rotate(45deg)}
 .legend a{position:relative;margin-top:auto;align-self:flex-start;font:800 13px/1 var(--body);letter-spacing:.13em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--bone);padding:13px 16px;z-index:2}
 .legend a:hover{background:var(--fire);color:var(--ink)}
 .legend .status{display:flex;justify-content:space-between;align-items:center;position:relative}
@@ -208,15 +210,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .spot-media::after{content:"";position:absolute;right:-8px;bottom:-8px;width:56px;height:56px;background:var(--fire);z-index:-1}
 .spot-body{padding:44px 44px 40px;background:var(--paper);position:relative}
 .spot-body .kicker{margin-bottom:14px}
-.spot-body h3{font:900 clamp(52px,5.4vw,88px)/.84 var(--display);text-transform:uppercase;margin:0 0 8px}
+.spot-body h3{font:900 clamp(52px,5.4vw,88px)/.9 var(--display);text-transform:uppercase;margin:0 0 12px;background:var(--ink);color:var(--charge);padding:4px 14px 8px;width:fit-content;max-width:100%}
 .spot-body h3 em{font-style:italic;color:var(--fire)}
-.spot-role{font:800 13px/1.4 var(--body);letter-spacing:.13em;text-transform:uppercase;color:var(--deep);margin:0 0 20px}
+.spot-role{font:800 13px/1.4 var(--body);letter-spacing:.13em;text-transform:uppercase;color:var(--bone);background:var(--deep);padding:7px 12px;margin:0 0 20px;width:fit-content;max-width:100%}
 .spot-body>p{margin:0 0 20px;font-weight:500;max-width:52ch}
 .spot-sess{border-top:4px solid var(--ink);padding-top:18px;margin-bottom:20px}
 .spot-sess h4{margin:0 0 10px;font:900 20px/1 var(--display);text-transform:uppercase}
-.spot-sess p{margin:0;font:italic 800 19px/1.2 var(--display);text-transform:uppercase;color:var(--fire)}
+.spot-sess p{margin:0;font:italic 800 19px/1.25 var(--display);text-transform:uppercase;color:var(--bone);background:var(--fire);padding:6px 12px;width:fit-content;max-width:100%;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .spot-points{list-style:none;margin:0 0 24px;padding:0}
-.spot-points li{font:600 14px/1.55 var(--body);padding:5px 4px 5px 24px;position:relative}
+.spot-points li{font:600 14px/1.55 var(--body);padding:5px 9px 5px 26px;position:relative;background:var(--bone);margin-bottom:6px;width:fit-content;max-width:100%;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .spot-points li::before{content:"";position:absolute;left:2px;top:12px;width:10px;height:10px;background:var(--fire);transform:rotate(45deg)}
 .spot-cta{display:flex;gap:12px;flex-wrap:wrap}
 
@@ -428,6 +430,64 @@ button,input,select,textarea{font:inherit;color:inherit}
 .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:50px;font-size:13px;color:rgba(250,246,238,.6)}
 .legal a{color:var(--bone)}
 
+
+/* ---------- competition v2 ---------- */
+.competition{background:var(--ink);color:var(--bone);padding:110px 0 120px;overflow:hidden}
+.competition .mega span{color:var(--fire)}
+.competition .mega em{font-style:italic;color:var(--charge)}
+.competition .sec-head p{color:rgba(250,246,238,.85)}
+.prize-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;border:4px solid var(--bone);padding:26px 30px;margin:44px 0 14px;background:rgba(250,246,238,.05)}
+.prize-hero .amount{font:900 clamp(84px,11vw,180px)/.82 var(--display);letter-spacing:-.02em;color:var(--charge);text-shadow:.045em .045em 0 var(--fire)}
+.prize-hero .amount small{display:block;font:800 clamp(15px,1.6vw,22px)/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--bone);text-shadow:none;margin-top:10px}
+.prize-hero .desc{max-width:46ch;font-weight:500;font-size:16.5px;color:rgba(250,246,238,.92)}
+.prize-hero .desc b{color:var(--charge)}
+.prize-table{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.prize-table li{border:3px solid var(--bone);padding:18px 18px 20px;position:relative;transition:transform .25s,box-shadow .25s}
+.prize-table li:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--fire)}
+.prize-table .rank{font:800 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--fire);display:block;margin-bottom:10px}
+.prize-table .amt{font:900 clamp(34px,3.6vw,54px)/.85 var(--display);color:var(--bone)}
+.prize-table li:first-child .rank{color:var(--charge)}
+.prize-table li:first-child{background:var(--fire);border-color:var(--fire)}
+.prize-table li:first-child .rank{color:var(--ink)}
+.prize-table li:first-child .amt{color:var(--ink)}
+.comp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 44px;padding:0;list-style:none}
+.comp-steps li{border-top:4px solid var(--fire);padding:18px 4px 0}
+.comp-steps .n{font:900 60px/.8 var(--display);color:var(--fire);display:block;margin-bottom:12px}
+.comp-steps b{display:block;font:900 24px/.95 var(--display);text-transform:uppercase;margin-bottom:8px}
+.comp-steps p{margin:0;font-weight:500;font-size:15px;color:rgba(250,246,238,.88)}
+.comp-steps a{color:var(--charge);text-decoration-thickness:2px}
+.tl{list-style:none;margin:0 0 46px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tl li{background:var(--bone);color:var(--ink);padding:20px 20px 22px;position:relative}
+.tl .date{font:900 34px/.9 var(--display);text-transform:uppercase;display:block}
+.tl .lbl{font:800 11px/1 var(--body);letter-spacing:.15em;text-transform:uppercase;color:var(--fire);display:block;margin-bottom:12px}
+.tl p{margin:0;font-weight:500;font-size:14.5px}
+.juri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0 0 50px;padding:0;list-style:none}
+.juri li{border:3px solid rgba(250,246,238,.35);padding:20px 22px}
+.juri b{display:block;font:900 21px/.95 var(--display);text-transform:uppercase;margin-bottom:6px;color:var(--charge)}
+.juri p{margin:0;font-weight:500;font-size:15px;color:rgba(250,246,238,.88)}
+.comp-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 30px;padding:0;list-style:none}
+.comp-board li{position:relative;margin:0;border:3px solid var(--bone);background:var(--paper);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.comp-board li:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:10px 10px 0 var(--fire)}
+.comp-board img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.comp-board figcaption{display:flex;justify-content:space-between;gap:8px;padding:11px 12px;font:800 11px/1.25 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.comp-board figcaption b{color:var(--fire)}
+.comp-dl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.comp-dl .note{font-weight:600;font-size:14px;color:rgba(250,246,238,.7)}
+.comp-cta-row{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:38px;align-items:center}
+@media (max-width:1024px){
+  .prize-hero{grid-template-columns:1fr}
+  .prize-table{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comp-steps,.tl,.juri{grid-template-columns:1fr}
+  .comp-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .competition{padding:80px 0}
+  .prize-hero{padding:20px}
+  .prize-table{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .comp-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .comp-board figcaption{font-size:9.5px;padding:9px 8px}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:1180px){
   .nav a{letter-spacing:.08em}
@@ -578,7 +638,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* touch devices: no tilt/3D, ink animation off (JS also guards) */
 @media (hover:none), (max-width:640px){
   .poster-rig{transform:rotate(-1.2deg)}
-  .needle{display:none}
+  .needle img{filter:drop-shadow(4px 5px 0 rgba(35,31,38,.35))}
   .blot{display:none}
 }
 </style>
@@ -596,7 +656,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       <a href="#spotlight">Spotlight</a>
       <a href="#lineup">Lineup</a>
       <a href="#tickets">Tickets</a>
-      <a href="#challenge">Challenge</a>
+      <a href="#challenge">Lomba</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn--head" href="https://artatix.co.id/event/jecs2027" target="_blank" rel="noopener"><span>Secure<span class="hide-sm"> your seat</span></span></a>
@@ -606,7 +666,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-grid wrap">
       <div class="hero-copy">
-        <p class="kicker tag"><span class="sq"></span>JOGJA ENTREPRENEUR &amp CREATOR SUMMITS · 9 speakers · Yogyakarta</p>
+        <p class="kicker tag"><span class="sq"></span>Summit bisnis &amp; kreator · 9 speakers · Yogyakarta</p>
         <h1 class="hero-title" id="hero-title">
           <span class="l l1">Beyond</span>
           <span class="l l2" data-ink="GROWTH">Growth<span class="needle" aria-hidden="true"><img src="assets/img/needle.png" alt="" width="295" height="420"><i></i></span></span>
@@ -649,7 +709,7 @@ button,input,select,textarea{font:inherit;color:inherit}
           <div class="session-bar"><i data-bar></i></div>
           <div class="session-foot">
             <button class="session-wash" type="button" data-wash hidden>Coba hapus tulisannya</button>
-            <p class="session-note" data-note aria-live="polite">Fire red · 1 tiket = 1 keputusan</p>
+            <p class="session-note" data-note aria-live="polite">Usap tulisannya — maju terus!</p>
           </div>
         </div>
       </div>
@@ -997,24 +1057,74 @@ button,input,select,textarea{font:inherit;color:inherit}
     </div>
   </section>
 
-  <!-- ============ CHALLENGE ============ -->
-  <section class="learn" id="challenge" aria-labelledby="challenge-title">
+  <!-- ============ COMPETITION (Rp10 juta) ============ -->
+  <section class="competition" id="challenge" aria-labelledby="challenge-title">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="display mega" id="challenge-title">Create content.<br><em>Win the prize.</em></h2>
-        <div class="drop" aria-hidden="true"></div>
-        <p>Total hadiah <b>Rp10.000.000</b>! Buat video ajakan mengikuti JECS 2027 sekreatif mungkin — jadilah bagian dari movement entrepreneur dan creator Indonesia.</p>
+        <h2 class="display mega" id="challenge-title">Video<br><em>competition.</em></h2>
+        <p>Adapt, Create &amp; Thrive in 2027 — kompetisi konten untuk entrepreneur dan creator Indonesia. Buat video ajakan mengikuti JECS 2027 sekreatif mungkin dan menangkan total hadiah <b style="color:var(--charge)">Rp10.000.000</b>.</p>
       </div>
-    </div>
-    <ol class="timeline" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <li class="day"><span class="tag">Langkah</span><span class="d">1</span><h3>Buat videonya</h3><p>Video ajakan mengikuti Jogja Entrepreneur Creator Summit 2027 — sekreatif dan semenarik mungkin.</p></li>
-      <li class="day"><span class="tag">Langkah</span><span class="d">2</span><h3>Ikuti ketentuan</h3><p>Patuhi ketentuan kompetisi yang berlaku; konten dinilai oleh dewan juri JECS 2027.</p></li>
-      <li class="day"><span class="tag">Langkah</span><span class="d">3</span><h3>Menangkan hadiahnya</h3><p>Konten terbaik membawa pulang bagian dari total hadiah Rp10 JUTA.</p></li>
-      <li class="day"><span class="tag">Info</span><span class="d">IG</span><h3>Syarat &amp; mekanisme</h3><p>Informasi lengkap syarat, ketentuan, mekanisme, dan periode challenge ada di Instagram resmi JECS 2027.</p></li>
-    </ol>
-    <div class="wrap">
-      <div class="cta-row" style="margin-top:40px">
-        <a class="btn" href="https://instagram.com/jecs.id" target="_blank" rel="noopener">Ikuti Instagram JECS 2027 <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+
+      <div class="prize-hero">
+        <div>
+          <span class="tag" style="color:var(--fire)">Total hadiah</span>
+          <div class="amount">Rp10<small>Juta — tunai untuk karya terbaikmu</small></div>
+        </div>
+        <p class="desc">Buka untuk <b>semua peserta dan publik</b>: pendaftaran kompetisi <b>gratis</b> lewat Instagram resmi JECS. Satu video, satu kesempatan menempatkan namamu di panggung kreator Jogja.</p>
+      </div>
+
+      <ul class="prize-table">
+        <li><span class="rank">Juara 1</span><span class="amt">Rp4.000.000</span></li>
+        <li><span class="rank">Juara 2</span><span class="amt">Rp3.000.000</span></li>
+        <li><span class="rank">Juara 3</span><span class="amt">Rp2.000.000</span></li>
+        <li><span class="rank">Harapan 1</span><span class="amt">Rp1.000.000</span></li>
+      </ul>
+
+      <ol class="comp-steps">
+        <li><span class="n">1</span><b>Bikin videonya</b><p>Video ajakan mengikuti Jogja Entrepreneur Creator Summit 2027 — sekreatif dan semenarik mungkin, sesuai tema <i>Adapt, Create &amp; Thrive in 2027</i>.</p></li>
+        <li><span class="n">2</span><b>Daftar &amp; unggah</b><p>Pendaftaran gratis — ikuti akun Instagram resmi <a href="https://instagram.com/jecs.ub" target="_blank" rel="noopener">@jecs.ub</a> dan unggah videomu sesuai mekanisme yang diumumkan di sana.</p></li>
+        <li><span class="n">3</span><b>Menangkan hadiahnya</b><p>Karya terbaik dinilai dewan juri — ahli, praktisi, dan narasumber JECS 2027. Pengumuman pemenang berlangsung di panggung summit, 31 Januari 2027.</p></li>
+      </ol>
+
+      <ul class="tl">
+        <li><span class="lbl">11 Des 2026</span><span class="date">Buka</span><p>Pendaftaran &amp; pengumpulan karya dibuka. Waktu cukup untuk konsep, eksekusi, dan editing.</p></li>
+        <li><span class="lbl">29 Jan 2027</span><span class="date">Tutup</span><p>Batas akhir pengumpulan video. Karya yang terlambat tidak dinilai.</p></li>
+        <li><span class="lbl">31 Jan 2027</span><span class="date">Pengumuman</span><p>Pemenang diumumkan di JECS 2027 — total Rp10 juta dibagikan di panggung.</p></li>
+      </ul>
+
+      <ul class="juri">
+        <li><b>Dinilai para ahli</b><p>Dewan juri terdiri dari ahli dan praktisi — orang-orang yang setiap hari menilai konten dan bisnis di industri kreatif.</p></li>
+        <li><b>+ Narasumber JECS</b><p>Narasumber summit ikut menilai finalis — karyamu dilihat langsung oleh para owner dan praktisi kakap.</p></li>
+      </ul>
+
+      <p class="kicker tag" style="margin-bottom:18px;color:var(--charge)"><span class="sq"></span>Poster resmi kompetisi — desain dari panitia JECS 2027</p>
+      <ul class="comp-board">
+        <li>
+          <img src="assets/img/jecs-compete-1-video.jpg" alt="Poster Video Competition JECS 2027 — total hadiah Rp10.000.000" loading="lazy">
+          <figcaption><span>Video competition</span><b>Rp10 juta</b></figcaption>
+        </li>
+        <li>
+          <img src="assets/img/jecs-compete-2-timeline.jpg" alt="Poster timeline kompetisi JECS 2027 — 11 Desember 2026 hingga 29 Januari 2027" loading="lazy">
+          <figcaption><span>Timeline &amp; peserta</span><b>Gratis</b></figcaption>
+        </li>
+        <li>
+          <img src="assets/img/jecs-compete-3-theme.jpg" alt="Poster tema kompetisi JECS 2027 — Adapt, Create &amp; Thrive in 2027" loading="lazy">
+          <figcaption><span>Tema</span><b>Adapt</b></figcaption>
+        </li>
+        <li>
+          <img src="assets/img/jecs-compete-4-prizes.jpg" alt="Poster tim penilai dan hadiah JECS 2027 — Juara 1 Rp4 juta, Juara 2 Rp3 juta, Juara 3 Rp2 juta, Harapan Rp1 juta" loading="lazy">
+          <figcaption><span>Juri &amp; hadiah</span><b>4 kategori</b></figcaption>
+        </li>
+      </ul>
+      <div class="comp-dl">
+        <a class="btn btn--sm" href="assets/img/jecs-compete-1-video.jpg" download="jecs-2027-competition-poster.jpg">Unduh poster utama</a>
+        <a class="btn btn--ghost btn--sm" href="assets/img/jecs-compete-4-prizes.jpg" download="jecs-2027-prizes-poster.jpg" style="box-shadow:inset 0 0 0 3px var(--bone);color:var(--bone)">Unduh poster hadiah</a>
+        <span class="note">Semua poster siap dibagikan ke feed &amp; story — jangan lupa #JECS2027 #AdaptCreateThrive</span>
+      </div>
+
+      <div class="comp-cta-row">
+        <a class="btn" href="https://instagram.com/jecs.ub" target="_blank" rel="noopener">Daftar via Instagram @jecs.ub <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+        <a class="text-link" href="#tickets" style="color:var(--bone);border-color:var(--fire)">Lihat tiket summit</a>
       </div>
     </div>
   </section>
@@ -1151,7 +1261,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       <div><h4 class="tag">Event</h4><p>Minggu, 31 Januari 2027<br>09.00–17.00 WIB · Yogyakarta</p></div>
       <div><h4 class="tag">Presented by</h4><p>Bisnisworks.id × JECS 2027<br>× Omela Creative Indonesia</p></div>
       <div><h4 class="tag">Registrasi</h4><a href="https://artatix.co.id/event/jecs2027" target="_blank" rel="noopener">artatix.co.id/event/jecs2027</a><a href="#book">Scan QR di halaman ini</a></div>
-      <div><h4 class="tag">Follow</h4><a href="https://instagram.com/jecs.id" target="_blank" rel="noopener">Instagram — JECS 2027</a><a href="#challenge">Challenge Rp10 juta</a></div>
+      <div><h4 class="tag">Follow</h4><a href="https://instagram.com/jecs.ub" target="_blank" rel="noopener">Instagram — @jecs.ub</a><a href="#challenge">Challenge Rp10 juta</a></div>
     </div>
     <div class="legal"><span>© 2027 Jogja Entrepreneur Creator Summit. Beyond Survival Into Growth.</span><span>Adaptasi desain: template landing page oleh <a href="https://woopicx.com" target="_blank" rel="noopener">Woopicx</a></span></div>
   </div>
@@ -1299,8 +1409,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   var word = document.querySelector('[data-ink]');
   var needle = word && word.querySelector('.needle');
   var washBtn = document.querySelector('[data-wash]');
-  var wideEnough = window.matchMedia('(min-width:641px)').matches;
-  var canInk = !reduce && finePointer && wideEnough && word && document.fonts && window.CanvasRenderingContext2D;
+  var canInk = word && document.fonts && window.CanvasRenderingContext2D;
 
   if (canInk) {
     var cvs = document.createElement('canvas');
@@ -1458,8 +1567,10 @@ button,input,select,textarea{font:inherit;color:inherit}
       }, 480);
     };
 
-    word.addEventListener('pointermove', function (e) {
+    word.style.touchAction = 'pan-y';
+    var onStroke = function (e) {
       if (state !== 'washed' && state !== 'manual') return;
+      if (e.cancelable) e.preventDefault();
       var r = cvs.getBoundingClientRect();
       var p = [e.clientX - r.left, e.clientY - r.top];
       state = 'manual';
@@ -1471,8 +1582,11 @@ button,input,select,textarea{font:inherit;color:inherit}
       showHits(hits, 0.5);
       clearTimeout(idleTimer);
       idleTimer = setTimeout(function () { lastPt = null; autoplay(); noteEl.textContent = 'Sudah kubilang: beyond survival, into growth.'; }, 1400);
-    });
+    };
+    word.addEventListener('pointerdown', function (e) { lastPt = null; onStroke(e); }, { passive: false });
+    word.addEventListener('pointermove', onStroke, { passive: false });
     word.addEventListener('pointerleave', function () { lastPt = null; });
+    word.addEventListener('pointercancel', function () { lastPt = null; });
 
     var inkStarted = false;
     document.fonts.load('italic 900 100px "Sofia Sans Extra Condensed"').then(function () { return document.fonts.ready; }).then(function () {
@@ -1489,7 +1603,6 @@ button,input,select,textarea{font:inherit;color:inherit}
       window.addEventListener('resize', function () {
         clearTimeout(rt);
         rt = setTimeout(function () {
-          if (!window.matchMedia('(min-width:641px)').matches) return;
           var wasDone = state === 'done';
           cancelAnimationFrame(raf);
           layout();
