@@ -144,10 +144,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .session-note{margin:0;font:700 12px/1.3 var(--body);min-height:1.3em}
 
 .marquee{position:relative;z-index:8;background:var(--ink);color:var(--bone);transform:rotate(-1.6deg);margin:0 -40px -14px;overflow:hidden;border-top:5px solid var(--fire)}
-.marquee-track{display:flex;width:max-content;animation:slide 30s linear infinite;will-change:transform}
+.marquee-track{display:flex;width:max-content;animation:slide 26s linear infinite;will-change:transform}
 .marquee-track span{display:flex;align-items:center;gap:34px;padding:14px 17px 12px;font:italic 900 52px/1 var(--display);text-transform:uppercase;white-space:nowrap}
 .marquee-track span::after{content:"";width:18px;height:18px;background:var(--fire);transform:rotate(45deg);flex:none}
 .marquee-track span:nth-child(3n+2){color:var(--charge)}
+.marquee--alt{transform:rotate(1.2deg);border-top:0;border-bottom:5px solid var(--fire);margin:-28px -40px -10px;background:var(--fire);color:var(--ink)}
+.marquee--alt .marquee-track{animation-direction:reverse}
+.marquee--alt .marquee-track span::after{background:var(--ink)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* ---------- legends (9 speakers) — dinaikkan jadi section utama ---------- */
@@ -203,8 +206,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .spot-tabs button i{position:absolute;left:50%;top:-9px;transform:translateX(-50%);font:800 10px/1 var(--body);letter-spacing:.1em;font-style:normal;background:var(--ink);color:var(--bone);padding:4px 6px;z-index:2}
 .spot-tabs button[aria-selected="true"] i{background:var(--fire);color:var(--ink)}
 .spot-tabs .nm{display:none}
-.spot-stage{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:44px;align-items:stretch;border:4px solid var(--ink);box-shadow:14px 14px 0 rgba(35,31,38,.2)}
-.spot-media{position:relative;background:var(--charge);min-height:420px}
+.spot-stage{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:0;align-items:stretch;border:4px solid var(--ink);box-shadow:14px 14px 0 rgba(35,31,38,.2)}
+.spot-media{position:relative;background:var(--charge);min-height:520px}
 .spot-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .spot-media .badge{position:absolute;left:14px;top:14px;background:var(--ink);color:var(--charge);font:800 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:9px 11px;z-index:2}
 .spot-media::after{content:"";position:absolute;right:-8px;bottom:-8px;width:56px;height:56px;background:var(--fire);z-index:-1}
@@ -294,23 +297,43 @@ button,input,select,textarea{font:inherit;color:inherit}
 .prize-copy b{display:block;font:italic 900 clamp(56px,6vw,96px)/.8 var(--display);text-transform:uppercase;color:var(--fire)}
 .prize-copy span{font:900 30px/1 var(--display);text-transform:uppercase}
 
-/* ---------- steps (tickets) ---------- */
-.steps-sec{background:var(--fire);padding:120px 0 120px;position:relative;overflow:hidden}
+/* ---------- tickets (choose your experience) ---------- */
+.steps-sec{background:var(--fire);padding:110px 0 120px;position:relative;overflow:hidden}
 .steps-sec .mega span{color:var(--bone)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:70px;border-top:4px solid var(--ink);list-style:none;padding:0}
-.step{padding:34px 34px 10px 0;position:relative}
-.step + .step{padding-left:34px;border-left:4px solid var(--ink)}
-.step .num{font:900 clamp(170px,19vw,290px)/.76 var(--display);letter-spacing:-.03em;display:block;margin-bottom:22px}
-.step:nth-child(1) .num{color:var(--ink)}
-.step:nth-child(2) .num{color:var(--bone);text-shadow:8px 8px 0 var(--ink)}
-.step:nth-child(3) .num{color:var(--fire);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
-.step h3{font:900 44px/.9 var(--display);text-transform:uppercase;margin:0 0 12px}
-.step p{margin:0;max-width:36ch;font-weight:500}
 .tickets-head{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap}
 .ticket-float{display:flex;align-items:center;gap:14px;flex:none;margin-top:18px}
 .ticket-float img{width:150px;transform:rotate(-12deg)}
 .ticket-float b{font:900 124px/.8 var(--display);color:var(--ink)}
 .ticket-float small{display:block;font:800 12px/1.3 var(--body);letter-spacing:.13em;text-transform:uppercase;max-width:14ch}
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:58px;padding:0;list-style:none}
+.ticket{position:relative;background:var(--paper);border:4px solid var(--ink);display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.ticket:hover{transform:translate(-5px,-5px);box-shadow:12px 12px 0 var(--ink)}
+.ticket--vip{background:var(--ink);color:var(--bone);border-color:var(--bone)}
+.ticket--vip:hover{box-shadow:12px 12px 0 var(--bone)}
+.ticket-top{display:flex;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:3px dashed rgba(35,31,38,.35)}
+.ticket--vip .ticket-top{border-bottom-color:rgba(250,246,238,.4)}
+.ticket-top .lbl{font:800 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--fire)}
+.ticket--vip .ticket-top .lbl{color:var(--charge)}
+.ticket-top .lbl small{display:block;margin-top:5px;font-weight:600;letter-spacing:.06em;text-transform:none;color:inherit;opacity:.75}
+.ticket-price{display:flex;align-items:baseline;gap:10px;padding:20px 20px 6px}
+.ticket-price b{font:900 clamp(64px,6.2vw,96px)/.82 var(--display);letter-spacing:-.02em}
+.ticket--vip .ticket-price b{color:var(--charge)}
+.ticket-price span{font:800 12px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.ticket-body{padding:14px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.ticket-body p{margin:0;font-weight:500;font-size:15.5px;max-width:52ch}
+.ticket-inc{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ticket-inc li{font:600 13.5px/1.4 var(--body);padding-left:22px;position:relative}
+.ticket-inc li::before{content:"";position:absolute;left:0;top:4px;width:9px;height:9px;background:var(--fire);transform:rotate(45deg)}
+.ticket--vip .ticket-inc li::before{background:var(--charge)}
+.ticket-buy{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ticket-buy .btn{flex:1;justify-content:center;text-align:center}
+.ticket-serial{position:absolute;right:14px;bottom:10px;font:800 9px/1 var(--body);letter-spacing:.22em;opacity:.45}
+.ticket--best{outline:5px solid var(--bone);outline-offset:-14px}
+.ticket-ribbon{position:absolute;left:14px;top:-16px;background:var(--bone);color:var(--ink);font:900 13px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;padding:9px 12px;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--ink);z-index:3}
+.ticket--best .ticket-top{padding-top:22px}
+.tickets-note{display:flex;align-items:center;gap:12px;margin-top:26px;font-weight:600}
+.tickets-note .tag{margin:0}
+.tickets-cta{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:34px;align-items:center}
 
 /* ---------- countdown ---------- */
 .count{background:var(--ink);color:var(--bone);position:relative;overflow:hidden;padding:96px 0}
@@ -475,6 +498,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .comp-dl .note{font-weight:600;font-size:14px;color:rgba(250,246,238,.7)}
 .comp-cta-row{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:38px;align-items:center}
 @media (max-width:1024px){
+  .tickets-head{flex-direction:column;align-items:flex-start}
+  .ticket-float{margin-top:6px}
   .prize-hero{grid-template-columns:1fr}
   .prize-table{grid-template-columns:repeat(2,minmax(0,1fr))}
   .comp-steps,.tl,.juri{grid-template-columns:1fr}
@@ -512,7 +537,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   .hero-lede{order:3}
   /* poster showcase: elemen flow, tidak menyentuh poster */
   .hero-art{grid-area:auto;min-height:0;margin-top:-8px;padding:24px var(--pad) 26px}
-  .blot{display:none}
+  .blot{right:6px;top:-30px;z-index:0;opacity:.85}
   .arch{width:min(520px,66%);right:calc(var(--pad) * -1);top:0;bottom:-40px}
   .poster-rig{position:relative;right:auto;top:auto;width:min(420px,86%);margin:0 auto;transform:rotate(-1.6deg)}
   .poster-rig img{width:100%}
@@ -520,9 +545,16 @@ button,input,select,textarea{font:inherit;color:inherit}
   .sticker{width:104px;height:104px;right:auto;left:12px;top:auto;bottom:18px}
   .sticker b{font-size:30px}
   .session{position:relative;left:auto;bottom:auto;width:min(300px,100%);margin:26px auto 0}
+  .tickets-head{position:relative}
+  .ticket-float{margin:8px 0 0;gap:10px}
+  .ticket-float b{font-size:58px}
+  .ticket-float img{width:78px}
+  .ticket-float small{font-size:10px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:280px}
   .crew{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:1fr;border-top:0}
+  .tickets{grid-template-columns:1fr;margin-top:40px}
+  .ticket:hover{transform:none;box-shadow:none}
+  .ticket-price b{font-size:64px}
   .step,.step + .step{padding:30px 0;border-left:0;border-top:4px solid var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:34px;align-items:end}
   .step .num{grid-row:span 2;margin:0}
   .ticket-float{margin-top:10px;flex-direction:column;align-items:flex-start;gap:10px}
@@ -564,15 +596,16 @@ button,input,select,textarea{font:inherit;color:inherit}
   .poster-rig{width:min(360px,94%)}
   .poster-rig img{border-width:4px}
   .blot{right:-8px;top:2px;width:120px}
-  .sticker{display:none}
-  .sticker b{font-size:25px;padding:0 5px}
-  .sticker b small{font-size:7.5px;margin-top:4px}
+  .sticker{width:88px;height:88px;left:-6px;top:-10px;bottom:auto;z-index:9}
+  .sticker b{font-size:20px;padding:0 6px}
+  .sticker b small{font-size:7px;margin-top:2px}
   .session{width:100%;box-shadow:6px 6px 0 var(--ink);padding:12px 14px 14px}
   .session-num span{font-size:54px}
   .session-top{font-size:9.5px}
   .session-top span:last-child{display:none}
   .session-note{display:none}
-  .marquee-track span{font-size:36px;gap:22px;padding:11px 11px 9px}
+  .marquee-track span{font-size:34px;gap:22px;padding:11px 11px 9px}
+  .marquee-track{animation-duration:20s}
   .marquee-track span::after{width:12px;height:12px}
   .hero-lede p{font-size:16.5px}
   .hero-lede{margin:30px 0 0;max-width:560px;padding-bottom:10px}
@@ -635,11 +668,10 @@ button,input,select,textarea{font:inherit;color:inherit}
   .marquee-track{animation:none;transform:none}
   .sticker svg{animation:none}
 }
-/* touch devices: no tilt/3D, ink animation off (JS also guards) */
+/* touch devices: keep everything running, just lighter effects */
 @media (hover:none), (max-width:640px){
   .poster-rig{transform:rotate(-1.2deg)}
   .needle img{filter:drop-shadow(4px 5px 0 rgba(35,31,38,.35))}
-  .blot{display:none}
 }
 </style>
 
@@ -872,7 +904,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       <div class="spot-stage" id="spot-panel" role="tabpanel" aria-labelledby="tab-01">
         <figure class="spot-media">
           <span class="badge">Narasumber 01</span>
-          <img data-spot-img src="assets/speakers/muhammad-suryo.jpg" alt="Foto narasumber terpilih" width="640" height="800">
+          <img data-spot-img src="assets/speakers/muhammad-suryo-hero.jpg" alt="Foto narasumber terpilih" width="640" height="800">
         </figure>
         <div class="spot-body">
           <p class="kicker tag" style="margin:0 0 10px"><span class="sq"></span><span data-spot-tag>Zero to empire</span></p>
@@ -1012,6 +1044,13 @@ button,input,select,textarea{font:inherit;color:inherit}
     </div>
   </section>
 
+  <div class="marquee marquee--alt" aria-hidden="true">
+    <div class="marquee-track">
+      <span>31 Januari 2027</span><span>Yogyakarta</span><span>9 narasumber</span><span>Total hadiah lomba Rp10 juta</span><span>Tiket festival Rp150k</span><span>VIP full day Rp300k</span>
+      <span>31 Januari 2027</span><span>Yogyakarta</span><span>9 narasumber</span><span>Total hadiah lomba Rp10 juta</span><span>Tiket festival Rp150k</span><span>VIP full day Rp300k</span>
+    </div>
+  </div>
+
   <!-- ============ TICKETS ============ -->
   <section class="steps-sec" id="tickets" aria-labelledby="tickets-title">
     <div class="wrap">
@@ -1019,14 +1058,56 @@ button,input,select,textarea{font:inherit;color:inherit}
         <h2 class="display mega" id="tickets-title">Choose your<br><span>experience.</span></h2>
         <div class="ticket-float"><img src="assets/img/jecs-badge.jpg" alt="" width="640" height="640" loading="lazy"><div><b>Rp150k</b><small>Festival — investasi sekali makan siang</small></div></div>
       </div>
-      <ol class="steps">
-        <li class="step"><span class="num" aria-hidden="true">1</span><h3>Festival · Rp150.000</h3><p>Akses 09.00–12.30 WIB. Insight bisnis langsung dari panggung JECS 2027 — untuk Anda yang butuh perspektif baru, inspirasi, dan strategi dari para pembicara pilihan.</p></li>
-        <li class="step"><span class="num" aria-hidden="true">2</span><h3>VIP · Rp300.000</h3><p>Full day experience, akses 09.00–17.00 WIB. Seluruh rundown, semua sesi pembicara, dan pengalaman summit sepanjang hari — untuk yang belajar lebih menyeluruh.</p></li>
-        <li class="step"><span class="num" aria-hidden="true">3</span><h3>Amankan kursi</h3><p>Seat is limited. Daftar via Artatix atau scan QR — konfirmasi langsung, e-ticket di tangan. Jangan hanya dengar cerita orang lain tentang 2027.</p></li>
+      <ol class="tickets">
+        <li class="ticket">
+          <div class="ticket-top">
+            <span class="lbl">Tiket 01 — Pagi<small>Sesi festival · 09.00–12.30 WIB</small></span>
+            <span class="lbl" style="color:var(--ink)">JECS 2027</span>
+          </div>
+          <div class="ticket-price"><b>Rp150rb</b><span>per orang<br>festival pass</span></div>
+          <div class="ticket-body">
+            <p>Setengah hari pertama summit — tiga sesi pembuka dari para owner &amp; praktisi, dibuka dengan sesi <i>From Zero to Business Empire</i> bersama Muhammad Suryo.</p>
+            <ul class="ticket-inc">
+              <li>Akses sesi panggung 09.00–12.30 WIB</li>
+              <li>Insight bisnis dari narasumber kelas kakap</li>
+              <li>Community &amp; networking sesi pagi</li>
+              <li>E-ticket langsung, tanpa antre</li>
+            </ul>
+            <div class="ticket-buy">
+              <a class="btn" href="https://artatix.co.id/event/jecs2027" target="_blank" rel="noopener">Ambil Festival — Rp150.000 <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+            </div>
+          </div>
+          <span class="ticket-serial">FST · 31·01·27 · 0900</span>
+        </li>
+        <li class="ticket ticket--vip ticket--best">
+          <span class="ticket-ribbon">Paling lengkap</span>
+          <div class="ticket-top">
+            <span class="lbl">Tiket 02 — Full day<small>Sesi VIP · 09.00–17.00 WIB</small></span>
+            <span class="lbl">JECS 2027</span>
+          </div>
+          <div class="ticket-price"><b>Rp300rb</b><span>per orang<br>full experience</span></div>
+          <div class="ticket-body">
+            <p>Seluruh rundown dari pembukaan sampai penutupan — semua sesi, semua narasumber, plus pengumuman pemenang Video Competition Rp10 juta langsung di panggung.</p>
+            <ul class="ticket-inc">
+              <li>Semua benefit tiket Festival</li>
+              <li>Akses penuh 09.00–17.00 WIB — 9 narasumber</li>
+              <li>Sesi sore: growth, konten, dan pasar 2027</li>
+              <li>Menyaksikan pengumuman lomba Rp10 juta</li>
+              <li>Prioritas kursi dekat panggung</li>
+            </ul>
+            <div class="ticket-buy">
+              <a class="btn" href="https://artatix.co.id/event/jecs2027" target="_blank" rel="noopener">Secure VIP — Rp300.000 <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+            </div>
+          </div>
+          <span class="ticket-serial">VIP · 31·01·27 · 0900—1700</span>
+        </li>
       </ol>
-      <div class="cta-row" style="margin-top:56px">
-        <a class="btn" href="https://artatix.co.id/event/jecs2027" target="_blank" rel="noopener">Book Festival — Rp150.000 <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
-        <a class="btn btn--ghost" href="https://artatix.co.id/event/jecs2027" target="_blank" rel="noopener">Secure VIP — Rp300.000</a>
+      <div class="tickets-note">
+        <p class="tag" style="margin:0;color:var(--ink)"><span class="sq"></span>Seat is limited — konfirmasi langsung via Artatix, e-ticket langsung di tangan.</p>
+      </div>
+      <div class="tickets-cta">
+        <a class="btn btn--ghost" href="#book">Pesan via form</a>
+        <a class="text-link" href="#challenge">Ikut lomba Rp10 juta juga</a>
       </div>
     </div>
   </section>
